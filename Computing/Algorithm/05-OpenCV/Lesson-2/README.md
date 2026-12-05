@@ -2,6 +2,8 @@
 
 本教程涵盖了 OpenCV C++ 的一些基本操作。
 
+两小时的 Python 视觉入门课见 [CV 入门 Jupyter Notebook](Lecture.ipynb)。
+
 ## 1. `cv::Mat` 基础
 
 `cv::Mat` 是 OpenCV 中用于存储图像和矩阵数据的核心数据结构。
