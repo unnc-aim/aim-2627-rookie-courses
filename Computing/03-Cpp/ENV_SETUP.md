@@ -2,7 +2,7 @@
 
 根据是否已经完成 VSCode 配置，选择下面的一条路径。两条路径均使用 C++17，并以运行 Hello World 为完成标准。课堂继续使用教师提供的 CPP-Classroom。
 
-[English](./ENV_SETUP_en.md) · [完整离线 PDF](./ENV_SETUP.pdf) · [Hello World 源码](./Setup/hello.cpp)
+[English](./ENV_SETUP_en.md) · [Hello World 源码](./Setup/hello.cpp)
 
 ## 方法一：已有 VSCode
 

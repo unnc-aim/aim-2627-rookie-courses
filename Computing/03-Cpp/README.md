@@ -9,7 +9,7 @@
 
 ## 环境配置与独立题库
 
-- **环境配置**：[ENV_SETUP.md](ENV_SETUP.md) · [离线 PDF](ENV_SETUP.pdf)
+- **环境配置**：[ENV_SETUP.md](ENV_SETUP.md)
 - **VSCode**：[中文指南](Setup/VSCode本地环境配置_zh.md) · [中文 PDF](Setup/VSCode本地环境配置_zh.pdf)
 - **CLion**：[中文指南](Setup/CLion本地环境配置_zh.md) · [中文 PDF](Setup/CLion本地环境配置_zh.pdf)
 - **120 道独立题目**：[完整题库](Exercises/README.md) · [仅题面](Exercises/Statements/README.md)
