@@ -2,7 +2,7 @@
 
 Choose a path based on whether VSCode is already configured. Both paths use C++17 and finish by running Hello World. Classes continue to use the instructor-provided CPP-Classroom.
 
-[中文](./ENV_SETUP.md) · [Complete offline PDF](./ENV_SETUP_en.pdf) · [Hello World source](./Setup/hello.cpp)
+[中文](./ENV_SETUP.md) · [Hello World source](./Setup/hello.cpp)
 
 ## Path 1: VSCode is ready
 
@@ -27,7 +27,5 @@ Create a C++ Executable project, select C++17, copy the accompanying `hello.cpp`
 [CLion Chinese guide](./Setup/CLion本地环境配置_zh.md) · [Chinese PDF](./Setup/CLion本地环境配置_zh.pdf) · [English guide](./Setup/CLion本地环境配置_en.md) · [English PDF](./Setup/CLion本地环境配置_en.pdf)
 
 For CLion on Linux/Ubuntu, continue using your Linux course environment. Run `sudo apt update` and `sudo apt install build-essential gdb cmake` to install the toolchain, then open this module's CMake project in CLion. See the module README for other build options.
-
-The complete offline PDF contains this page, the VSCode guide, and the CLion guide, in that order.
 
 [Back to the C++ module](./README.md)

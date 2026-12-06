@@ -2,6 +2,8 @@
 
 用同一套宠物管理案例逐步演进，从面向过程过渡到类、对象与头文件拆分，再展开封装、继承、多态、抽象，以及析构函数与对象内存模型。
 
+前置课程：[第一课](../Lesson-1/README.md)。
+
 ## 目录结构
 
 ```text
@@ -43,3 +45,5 @@ g++ -std=c++17 -Wall -Wextra -o answer_subject 01_basics/exercise/answer_subject
 g++ -std=c++17 -Wall -Wextra -o oop2 02_four_pillars/main.cpp 02_four_pillars/pet.cpp && ./oop2
 g++ -std=c++17 -Wall -Wextra -o answer_course 02_four_pillars/exercise/answer_course.cpp && ./answer_course
 ```
+
+[独立题库](../Exercises/README.md) · [环境配置](../ENV_SETUP.md) · [返回 C++ 课程](../README.md)
