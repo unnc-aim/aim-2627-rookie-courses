@@ -2,6 +2,8 @@
 
 [完整独立题库：题面、题解与参考代码](Exercises/README.md) · [环境配置](ENV_SETUP.md)
 
+页码对应第一课 [讲义 PDF](Lesson-1/Lecture.pdf)；第二课为面向对象入门教程，没有讲义 PDF。
+
 | 课次 | 小节 | 题号 | 题目 | 讲义 PDF 页码 |
 | --- | --- | --- | --- | --- |
 | 1 | 1.1 | S01 | [Hello 与退出码](Exercises/Statements/S01.md) | 4 |
@@ -84,43 +86,43 @@
 | 1 | 1.11 | S72 | [排序和平局](Exercises/Statements/S72.md) | 67 |
 | 1 | 1.11 | S71 | [时间戳去重](Exercises/Statements/S71.md) | 68 |
 | 1 | 1.11 | S80 | [任务汇总报表](Exercises/Statements/S80.md) | 69 |
-| 2 | 2.1 | O01 | [第一个类](Exercises/Statements/O01.md) | 3 |
-| 2 | 2.1 | O02 | [两个对象的状态](Exercises/Statements/O02.md) | 4 |
-| 2 | 2.1 | O03 | [private 访问边界](Exercises/Statements/O03.md) | 5 |
-| 2 | 2.1 | O05 | [struct 与 class](Exercises/Statements/O05.md) | 5 |
-| 2 | 2.1 | O04 | [拒绝无效修改](Exercises/Statements/O04.md) | 6 |
-| 2 | 2.2 | O06 | [成员初始化列表](Exercises/Statements/O06.md) | 8 |
-| 2 | 2.2 | O07 | [const 数据成员](Exercises/Statements/O07.md) | 8 |
-| 2 | 2.2 | O08 | [委托构造函数](Exercises/Statements/O08.md) | 9 |
-| 2 | 2.2 | O09 | [explicit 防止隐式转换](Exercises/Statements/O09.md) | 10 |
-| 2 | 2.2 | O10 | [无默认构造的成员](Exercises/Statements/O10.md) | 11 |
-| 2 | 2.3 | O11 | [const 成员函数](Exercises/Statements/O11.md) | 12 |
-| 2 | 2.3 | O12 | [this 与同名参数](Exercises/Statements/O12.md) | 13 |
-| 2 | 2.3 | O13 | [链式调用返回引用](Exercises/Statements/O13.md) | 13 |
-| 2 | 2.3 | O14 | [引用访问与值访问](Exercises/Statements/O14.md) | 14 |
-| 2 | 2.3 | O15 | [静态成员函数](Exercises/Statements/O15.md) | 15 |
-| 2 | 2.3 | O16 | [对象值复制](Exercises/Statements/O16.md) | 15 |
-| 2 | 2.3 | O17 | [引用传参与复制传参](Exercises/Statements/O17.md) | 16 |
-| 2 | 2.3 | O19 | [vector 保存对象](Exercises/Statements/O19.md) | 17 |
-| 2 | 2.3 | O40 | [声明与类外定义](Exercises/Statements/O40.md) | 17 |
-| 2 | 2.4 | O21 | [组合两个电机](Exercises/Statements/O21.md) | 18 |
-| 2 | 2.4 | O22 | [电池与动作组合](Exercises/Statements/O22.md) | 19 |
-| 2 | 2.4 | O23 | [注入可替换配置](Exercises/Statements/O23.md) | 20 |
-| 2 | 2.4 | O24 | [只读状态快照](Exercises/Statements/O24.md) | 21 |
-| 2 | 2.4 | O25 | [诊断消息集合](Exercises/Statements/O25.md) | 21 |
-| 2 | 2.5 | O18 | [作用域销毁顺序](Exercises/Statements/O18.md) | 23 |
-| 2 | 2.5 | O20 | [静态活对象计数](Exercises/Statements/O20.md) | 24 |
-| 2 | 2.5 | O37 | [Rule of Zero](Exercises/Statements/O37.md) | 25 |
-| 2 | 2.5 | O39 | [不可复制的设备](Exercises/Statements/O39.md) | 26 |
-| 2 | 2.6 | O26 | [public 继承](Exercises/Statements/O26.md) | 27 |
-| 2 | 2.6 | O27 | [基类构造委托](Exercises/Statements/O27.md) | 28 |
-| 2 | 2.6 | O28 | [protected 的可见性](Exercises/Statements/O28.md) | 29 |
-| 2 | 2.6 | O29 | [构造与析构的层次](Exercises/Statements/O29.md) | 29 |
-| 2 | 2.6 | O30 | [同名隐藏与限定调用](Exercises/Statements/O30.md) | 30 |
-| 2 | 2.7 | O31 | [virtual 动态派发](Exercises/Statements/O31.md) | 31 |
-| 2 | 2.7 | O32 | [纯虚接口](Exercises/Statements/O32.md) | 32 |
-| 2 | 2.7 | O33 | [对象切片](Exercises/Statements/O33.md) | 33 |
-| 2 | 2.8 | O36 | [独占所有权转移](Exercises/Statements/O36.md) | 35 |
-| 2 | 2.8 | O34 | [虚析构函数](Exercises/Statements/O34.md) | 36 |
-| 2 | 2.8 | O35 | [多态容器](Exercises/Statements/O35.md) | 37 |
-| 2 | 2.8 | O38 | [异常与析构清理](Exercises/Statements/O38.md) | 38 |
+| 2 | 2.1 | O01 | [第一个类](Exercises/Statements/O01.md) | — |
+| 2 | 2.1 | O02 | [两个对象的状态](Exercises/Statements/O02.md) | — |
+| 2 | 2.1 | O03 | [private 访问边界](Exercises/Statements/O03.md) | — |
+| 2 | 2.1 | O05 | [struct 与 class](Exercises/Statements/O05.md) | — |
+| 2 | 2.1 | O04 | [拒绝无效修改](Exercises/Statements/O04.md) | — |
+| 2 | 2.2 | O06 | [成员初始化列表](Exercises/Statements/O06.md) | — |
+| 2 | 2.2 | O07 | [const 数据成员](Exercises/Statements/O07.md) | — |
+| 2 | 2.2 | O08 | [委托构造函数](Exercises/Statements/O08.md) | — |
+| 2 | 2.2 | O09 | [explicit 防止隐式转换](Exercises/Statements/O09.md) | — |
+| 2 | 2.2 | O10 | [无默认构造的成员](Exercises/Statements/O10.md) | — |
+| 2 | 2.3 | O11 | [const 成员函数](Exercises/Statements/O11.md) | — |
+| 2 | 2.3 | O12 | [this 与同名参数](Exercises/Statements/O12.md) | — |
+| 2 | 2.3 | O13 | [链式调用返回引用](Exercises/Statements/O13.md) | — |
+| 2 | 2.3 | O14 | [引用访问与值访问](Exercises/Statements/O14.md) | — |
+| 2 | 2.3 | O15 | [静态成员函数](Exercises/Statements/O15.md) | — |
+| 2 | 2.3 | O16 | [对象值复制](Exercises/Statements/O16.md) | — |
+| 2 | 2.3 | O17 | [引用传参与复制传参](Exercises/Statements/O17.md) | — |
+| 2 | 2.3 | O19 | [vector 保存对象](Exercises/Statements/O19.md) | — |
+| 2 | 2.3 | O40 | [声明与类外定义](Exercises/Statements/O40.md) | — |
+| 2 | 2.4 | O21 | [组合两个电机](Exercises/Statements/O21.md) | — |
+| 2 | 2.4 | O22 | [电池与动作组合](Exercises/Statements/O22.md) | — |
+| 2 | 2.4 | O23 | [注入可替换配置](Exercises/Statements/O23.md) | — |
+| 2 | 2.4 | O24 | [只读状态快照](Exercises/Statements/O24.md) | — |
+| 2 | 2.4 | O25 | [诊断消息集合](Exercises/Statements/O25.md) | — |
+| 2 | 2.5 | O18 | [作用域销毁顺序](Exercises/Statements/O18.md) | — |
+| 2 | 2.5 | O20 | [静态活对象计数](Exercises/Statements/O20.md) | — |
+| 2 | 2.5 | O37 | [Rule of Zero](Exercises/Statements/O37.md) | — |
+| 2 | 2.5 | O39 | [不可复制的设备](Exercises/Statements/O39.md) | — |
+| 2 | 2.6 | O26 | [public 继承](Exercises/Statements/O26.md) | — |
+| 2 | 2.6 | O27 | [基类构造委托](Exercises/Statements/O27.md) | — |
+| 2 | 2.6 | O28 | [protected 的可见性](Exercises/Statements/O28.md) | — |
+| 2 | 2.6 | O29 | [构造与析构的层次](Exercises/Statements/O29.md) | — |
+| 2 | 2.6 | O30 | [同名隐藏与限定调用](Exercises/Statements/O30.md) | — |
+| 2 | 2.7 | O31 | [virtual 动态派发](Exercises/Statements/O31.md) | — |
+| 2 | 2.7 | O32 | [纯虚接口](Exercises/Statements/O32.md) | — |
+| 2 | 2.7 | O33 | [对象切片](Exercises/Statements/O33.md) | — |
+| 2 | 2.8 | O36 | [独占所有权转移](Exercises/Statements/O36.md) | — |
+| 2 | 2.8 | O34 | [虚析构函数](Exercises/Statements/O34.md) | — |
+| 2 | 2.8 | O35 | [多态容器](Exercises/Statements/O35.md) | — |
+| 2 | 2.8 | O38 | [异常与析构清理](Exercises/Statements/O38.md) | — |

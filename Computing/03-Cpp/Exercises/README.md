@@ -1,8 +1,8 @@
 # C++ 独立题库
 
-共 120 题：第一课 S01–S80，第二课 O01–O40。独立题面保留 CPP-Classroom 的任务、输入输出、约束、样例及初始代码；题解和完整程序另列，便于先做题再查阅。
+共 120 题：第一课 S01–S80，第二课 O01–O40。独立题面保留 CPP-Classroom 的任务、输入输出、约束、样例及初始代码；题解和完整程序另列，便于先做题再查阅。第一课另附单文件参考程序，第二课的完整参考程序见各题题解。
 
-[环境配置](../ENV_SETUP.md) · [第一课讲义](../Lesson-1/Lecture.md) · [第二课讲义](../Lesson-2/Lecture.md)
+[环境配置](../ENV_SETUP.md) · [第一课讲义](../Lesson-1/Lecture.md) · [第二课教程](../Lesson-2/README.md)
 
 | 课次 | 小节 | 题号 | 独立题面 | 中文题解 | English | 参考程序 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -86,45 +86,45 @@
 | 1 | 1.11 | S72 | [排序和平局](Statements/S72.md) | [中文](基础语法/S72_zh.md) | [English](基础语法/S72_en.md) | [C++](../Lesson-1/Examples/S72.cpp) |
 | 1 | 1.11 | S71 | [时间戳去重](Statements/S71.md) | [中文](基础语法/S71_zh.md) | [English](基础语法/S71_en.md) | [C++](../Lesson-1/Examples/S71.cpp) |
 | 1 | 1.11 | S80 | [任务汇总报表](Statements/S80.md) | [中文](基础语法/S80_zh.md) | [English](基础语法/S80_en.md) | [C++](../Lesson-1/Examples/S80.cpp) |
-| 2 | 2.1 | O01 | [第一个类](Statements/O01.md) | [中文](面向对象/O01_zh.md) | [English](面向对象/O01_en.md) | [C++](../Lesson-2/Examples/O01.cpp) |
-| 2 | 2.1 | O02 | [两个对象的状态](Statements/O02.md) | [中文](面向对象/O02_zh.md) | [English](面向对象/O02_en.md) | [C++](../Lesson-2/Examples/O02.cpp) |
-| 2 | 2.1 | O03 | [private 访问边界](Statements/O03.md) | [中文](面向对象/O03_zh.md) | [English](面向对象/O03_en.md) | [C++](../Lesson-2/Examples/O03.cpp) |
-| 2 | 2.1 | O05 | [struct 与 class](Statements/O05.md) | [中文](面向对象/O05_zh.md) | [English](面向对象/O05_en.md) | [C++](../Lesson-2/Examples/O05.cpp) |
-| 2 | 2.1 | O04 | [拒绝无效修改](Statements/O04.md) | [中文](面向对象/O04_zh.md) | [English](面向对象/O04_en.md) | [C++](../Lesson-2/Examples/O04.cpp) |
-| 2 | 2.2 | O06 | [成员初始化列表](Statements/O06.md) | [中文](面向对象/O06_zh.md) | [English](面向对象/O06_en.md) | [C++](../Lesson-2/Examples/O06.cpp) |
-| 2 | 2.2 | O07 | [const 数据成员](Statements/O07.md) | [中文](面向对象/O07_zh.md) | [English](面向对象/O07_en.md) | [C++](../Lesson-2/Examples/O07.cpp) |
-| 2 | 2.2 | O08 | [委托构造函数](Statements/O08.md) | [中文](面向对象/O08_zh.md) | [English](面向对象/O08_en.md) | [C++](../Lesson-2/Examples/O08.cpp) |
-| 2 | 2.2 | O09 | [explicit 防止隐式转换](Statements/O09.md) | [中文](面向对象/O09_zh.md) | [English](面向对象/O09_en.md) | [C++](../Lesson-2/Examples/O09.cpp) |
-| 2 | 2.2 | O10 | [无默认构造的成员](Statements/O10.md) | [中文](面向对象/O10_zh.md) | [English](面向对象/O10_en.md) | [C++](../Lesson-2/Examples/O10.cpp) |
-| 2 | 2.3 | O11 | [const 成员函数](Statements/O11.md) | [中文](面向对象/O11_zh.md) | [English](面向对象/O11_en.md) | [C++](../Lesson-2/Examples/O11.cpp) |
-| 2 | 2.3 | O12 | [this 与同名参数](Statements/O12.md) | [中文](面向对象/O12_zh.md) | [English](面向对象/O12_en.md) | [C++](../Lesson-2/Examples/O12.cpp) |
-| 2 | 2.3 | O13 | [链式调用返回引用](Statements/O13.md) | [中文](面向对象/O13_zh.md) | [English](面向对象/O13_en.md) | [C++](../Lesson-2/Examples/O13.cpp) |
-| 2 | 2.3 | O14 | [引用访问与值访问](Statements/O14.md) | [中文](面向对象/O14_zh.md) | [English](面向对象/O14_en.md) | [C++](../Lesson-2/Examples/O14.cpp) |
-| 2 | 2.3 | O15 | [静态成员函数](Statements/O15.md) | [中文](面向对象/O15_zh.md) | [English](面向对象/O15_en.md) | [C++](../Lesson-2/Examples/O15.cpp) |
-| 2 | 2.3 | O16 | [对象值复制](Statements/O16.md) | [中文](面向对象/O16_zh.md) | [English](面向对象/O16_en.md) | [C++](../Lesson-2/Examples/O16.cpp) |
-| 2 | 2.3 | O17 | [引用传参与复制传参](Statements/O17.md) | [中文](面向对象/O17_zh.md) | [English](面向对象/O17_en.md) | [C++](../Lesson-2/Examples/O17.cpp) |
-| 2 | 2.3 | O19 | [vector 保存对象](Statements/O19.md) | [中文](面向对象/O19_zh.md) | [English](面向对象/O19_en.md) | [C++](../Lesson-2/Examples/O19.cpp) |
-| 2 | 2.3 | O40 | [声明与类外定义](Statements/O40.md) | [中文](面向对象/O40_zh.md) | [English](面向对象/O40_en.md) | [C++](../Lesson-2/Examples/O40.cpp) |
-| 2 | 2.4 | O21 | [组合两个电机](Statements/O21.md) | [中文](面向对象/O21_zh.md) | [English](面向对象/O21_en.md) | [C++](../Lesson-2/Examples/O21.cpp) |
-| 2 | 2.4 | O22 | [电池与动作组合](Statements/O22.md) | [中文](面向对象/O22_zh.md) | [English](面向对象/O22_en.md) | [C++](../Lesson-2/Examples/O22.cpp) |
-| 2 | 2.4 | O23 | [注入可替换配置](Statements/O23.md) | [中文](面向对象/O23_zh.md) | [English](面向对象/O23_en.md) | [C++](../Lesson-2/Examples/O23.cpp) |
-| 2 | 2.4 | O24 | [只读状态快照](Statements/O24.md) | [中文](面向对象/O24_zh.md) | [English](面向对象/O24_en.md) | [C++](../Lesson-2/Examples/O24.cpp) |
-| 2 | 2.4 | O25 | [诊断消息集合](Statements/O25.md) | [中文](面向对象/O25_zh.md) | [English](面向对象/O25_en.md) | [C++](../Lesson-2/Examples/O25.cpp) |
-| 2 | 2.5 | O18 | [作用域销毁顺序](Statements/O18.md) | [中文](面向对象/O18_zh.md) | [English](面向对象/O18_en.md) | [C++](../Lesson-2/Examples/O18.cpp) |
-| 2 | 2.5 | O20 | [静态活对象计数](Statements/O20.md) | [中文](面向对象/O20_zh.md) | [English](面向对象/O20_en.md) | [C++](../Lesson-2/Examples/O20.cpp) |
-| 2 | 2.5 | O37 | [Rule of Zero](Statements/O37.md) | [中文](面向对象/O37_zh.md) | [English](面向对象/O37_en.md) | [C++](../Lesson-2/Examples/O37.cpp) |
-| 2 | 2.5 | O39 | [不可复制的设备](Statements/O39.md) | [中文](面向对象/O39_zh.md) | [English](面向对象/O39_en.md) | [C++](../Lesson-2/Examples/O39.cpp) |
-| 2 | 2.6 | O26 | [public 继承](Statements/O26.md) | [中文](面向对象/O26_zh.md) | [English](面向对象/O26_en.md) | [C++](../Lesson-2/Examples/O26.cpp) |
-| 2 | 2.6 | O27 | [基类构造委托](Statements/O27.md) | [中文](面向对象/O27_zh.md) | [English](面向对象/O27_en.md) | [C++](../Lesson-2/Examples/O27.cpp) |
-| 2 | 2.6 | O28 | [protected 的可见性](Statements/O28.md) | [中文](面向对象/O28_zh.md) | [English](面向对象/O28_en.md) | [C++](../Lesson-2/Examples/O28.cpp) |
-| 2 | 2.6 | O29 | [构造与析构的层次](Statements/O29.md) | [中文](面向对象/O29_zh.md) | [English](面向对象/O29_en.md) | [C++](../Lesson-2/Examples/O29.cpp) |
-| 2 | 2.6 | O30 | [同名隐藏与限定调用](Statements/O30.md) | [中文](面向对象/O30_zh.md) | [English](面向对象/O30_en.md) | [C++](../Lesson-2/Examples/O30.cpp) |
-| 2 | 2.7 | O31 | [virtual 动态派发](Statements/O31.md) | [中文](面向对象/O31_zh.md) | [English](面向对象/O31_en.md) | [C++](../Lesson-2/Examples/O31.cpp) |
-| 2 | 2.7 | O32 | [纯虚接口](Statements/O32.md) | [中文](面向对象/O32_zh.md) | [English](面向对象/O32_en.md) | [C++](../Lesson-2/Examples/O32.cpp) |
-| 2 | 2.7 | O33 | [对象切片](Statements/O33.md) | [中文](面向对象/O33_zh.md) | [English](面向对象/O33_en.md) | [C++](../Lesson-2/Examples/O33.cpp) |
-| 2 | 2.8 | O36 | [独占所有权转移](Statements/O36.md) | [中文](面向对象/O36_zh.md) | [English](面向对象/O36_en.md) | [C++](../Lesson-2/Examples/O36.cpp) |
-| 2 | 2.8 | O34 | [虚析构函数](Statements/O34.md) | [中文](面向对象/O34_zh.md) | [English](面向对象/O34_en.md) | [C++](../Lesson-2/Examples/O34.cpp) |
-| 2 | 2.8 | O35 | [多态容器](Statements/O35.md) | [中文](面向对象/O35_zh.md) | [English](面向对象/O35_en.md) | [C++](../Lesson-2/Examples/O35.cpp) |
-| 2 | 2.8 | O38 | [异常与析构清理](Statements/O38.md) | [中文](面向对象/O38_zh.md) | [English](面向对象/O38_en.md) | [C++](../Lesson-2/Examples/O38.cpp) |
+| 2 | 2.1 | O01 | [第一个类](Statements/O01.md) | [中文](面向对象/O01_zh.md) | [English](面向对象/O01_en.md) | — |
+| 2 | 2.1 | O02 | [两个对象的状态](Statements/O02.md) | [中文](面向对象/O02_zh.md) | [English](面向对象/O02_en.md) | — |
+| 2 | 2.1 | O03 | [private 访问边界](Statements/O03.md) | [中文](面向对象/O03_zh.md) | [English](面向对象/O03_en.md) | — |
+| 2 | 2.1 | O05 | [struct 与 class](Statements/O05.md) | [中文](面向对象/O05_zh.md) | [English](面向对象/O05_en.md) | — |
+| 2 | 2.1 | O04 | [拒绝无效修改](Statements/O04.md) | [中文](面向对象/O04_zh.md) | [English](面向对象/O04_en.md) | — |
+| 2 | 2.2 | O06 | [成员初始化列表](Statements/O06.md) | [中文](面向对象/O06_zh.md) | [English](面向对象/O06_en.md) | — |
+| 2 | 2.2 | O07 | [const 数据成员](Statements/O07.md) | [中文](面向对象/O07_zh.md) | [English](面向对象/O07_en.md) | — |
+| 2 | 2.2 | O08 | [委托构造函数](Statements/O08.md) | [中文](面向对象/O08_zh.md) | [English](面向对象/O08_en.md) | — |
+| 2 | 2.2 | O09 | [explicit 防止隐式转换](Statements/O09.md) | [中文](面向对象/O09_zh.md) | [English](面向对象/O09_en.md) | — |
+| 2 | 2.2 | O10 | [无默认构造的成员](Statements/O10.md) | [中文](面向对象/O10_zh.md) | [English](面向对象/O10_en.md) | — |
+| 2 | 2.3 | O11 | [const 成员函数](Statements/O11.md) | [中文](面向对象/O11_zh.md) | [English](面向对象/O11_en.md) | — |
+| 2 | 2.3 | O12 | [this 与同名参数](Statements/O12.md) | [中文](面向对象/O12_zh.md) | [English](面向对象/O12_en.md) | — |
+| 2 | 2.3 | O13 | [链式调用返回引用](Statements/O13.md) | [中文](面向对象/O13_zh.md) | [English](面向对象/O13_en.md) | — |
+| 2 | 2.3 | O14 | [引用访问与值访问](Statements/O14.md) | [中文](面向对象/O14_zh.md) | [English](面向对象/O14_en.md) | — |
+| 2 | 2.3 | O15 | [静态成员函数](Statements/O15.md) | [中文](面向对象/O15_zh.md) | [English](面向对象/O15_en.md) | — |
+| 2 | 2.3 | O16 | [对象值复制](Statements/O16.md) | [中文](面向对象/O16_zh.md) | [English](面向对象/O16_en.md) | — |
+| 2 | 2.3 | O17 | [引用传参与复制传参](Statements/O17.md) | [中文](面向对象/O17_zh.md) | [English](面向对象/O17_en.md) | — |
+| 2 | 2.3 | O19 | [vector 保存对象](Statements/O19.md) | [中文](面向对象/O19_zh.md) | [English](面向对象/O19_en.md) | — |
+| 2 | 2.3 | O40 | [声明与类外定义](Statements/O40.md) | [中文](面向对象/O40_zh.md) | [English](面向对象/O40_en.md) | — |
+| 2 | 2.4 | O21 | [组合两个电机](Statements/O21.md) | [中文](面向对象/O21_zh.md) | [English](面向对象/O21_en.md) | — |
+| 2 | 2.4 | O22 | [电池与动作组合](Statements/O22.md) | [中文](面向对象/O22_zh.md) | [English](面向对象/O22_en.md) | — |
+| 2 | 2.4 | O23 | [注入可替换配置](Statements/O23.md) | [中文](面向对象/O23_zh.md) | [English](面向对象/O23_en.md) | — |
+| 2 | 2.4 | O24 | [只读状态快照](Statements/O24.md) | [中文](面向对象/O24_zh.md) | [English](面向对象/O24_en.md) | — |
+| 2 | 2.4 | O25 | [诊断消息集合](Statements/O25.md) | [中文](面向对象/O25_zh.md) | [English](面向对象/O25_en.md) | — |
+| 2 | 2.5 | O18 | [作用域销毁顺序](Statements/O18.md) | [中文](面向对象/O18_zh.md) | [English](面向对象/O18_en.md) | — |
+| 2 | 2.5 | O20 | [静态活对象计数](Statements/O20.md) | [中文](面向对象/O20_zh.md) | [English](面向对象/O20_en.md) | — |
+| 2 | 2.5 | O37 | [Rule of Zero](Statements/O37.md) | [中文](面向对象/O37_zh.md) | [English](面向对象/O37_en.md) | — |
+| 2 | 2.5 | O39 | [不可复制的设备](Statements/O39.md) | [中文](面向对象/O39_zh.md) | [English](面向对象/O39_en.md) | — |
+| 2 | 2.6 | O26 | [public 继承](Statements/O26.md) | [中文](面向对象/O26_zh.md) | [English](面向对象/O26_en.md) | — |
+| 2 | 2.6 | O27 | [基类构造委托](Statements/O27.md) | [中文](面向对象/O27_zh.md) | [English](面向对象/O27_en.md) | — |
+| 2 | 2.6 | O28 | [protected 的可见性](Statements/O28.md) | [中文](面向对象/O28_zh.md) | [English](面向对象/O28_en.md) | — |
+| 2 | 2.6 | O29 | [构造与析构的层次](Statements/O29.md) | [中文](面向对象/O29_zh.md) | [English](面向对象/O29_en.md) | — |
+| 2 | 2.6 | O30 | [同名隐藏与限定调用](Statements/O30.md) | [中文](面向对象/O30_zh.md) | [English](面向对象/O30_en.md) | — |
+| 2 | 2.7 | O31 | [virtual 动态派发](Statements/O31.md) | [中文](面向对象/O31_zh.md) | [English](面向对象/O31_en.md) | — |
+| 2 | 2.7 | O32 | [纯虚接口](Statements/O32.md) | [中文](面向对象/O32_zh.md) | [English](面向对象/O32_en.md) | — |
+| 2 | 2.7 | O33 | [对象切片](Statements/O33.md) | [中文](面向对象/O33_zh.md) | [English](面向对象/O33_en.md) | — |
+| 2 | 2.8 | O36 | [独占所有权转移](Statements/O36.md) | [中文](面向对象/O36_zh.md) | [English](面向对象/O36_en.md) | — |
+| 2 | 2.8 | O34 | [虚析构函数](Statements/O34.md) | [中文](面向对象/O34_zh.md) | [English](面向对象/O34_en.md) | — |
+| 2 | 2.8 | O35 | [多态容器](Statements/O35.md) | [中文](面向对象/O35_zh.md) | [English](面向对象/O35_en.md) | — |
+| 2 | 2.8 | O38 | [异常与析构清理](Statements/O38.md) | [中文](面向对象/O38_zh.md) | [English](面向对象/O38_en.md) | — |
 
 [返回 C++ 课程](../README.md)
