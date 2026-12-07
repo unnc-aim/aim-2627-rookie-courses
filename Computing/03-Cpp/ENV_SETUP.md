@@ -2,7 +2,7 @@
 
 根据是否已经完成 VSCode 配置，选择下面的一条路径。两条路径均使用 C++17，并以运行 Hello World 为完成标准。课堂继续使用教师提供的 CPP-Classroom。
 
-[English](./ENV_SETUP_en.md) · [完整离线 PDF](./ENV_SETUP.pdf) · [Hello World 源码](./Setup/hello.cpp)
+[English](./ENV_SETUP_en.md) · [Hello World 源码](./Setup/hello.cpp)
 
 ## 方法一：已有 VSCode
 
@@ -27,7 +27,5 @@
 [CLion 中文指南](./Setup/CLion本地环境配置_zh.md) · [中文 PDF](./Setup/CLion本地环境配置_zh.pdf) · [English guide](./Setup/CLion本地环境配置_en.md) · [English PDF](./Setup/CLion本地环境配置_en.pdf)
 
 Linux/Ubuntu 使用 CLion 的同学可以继续使用 Linux 课程环境，执行 `sudo apt update`、`sudo apt install build-essential gdb cmake` 安装工具链，再用 CLion 打开 [CMake 本地演示](./Lesson-1/CMakeIntro/README.md) 所在目录。
-
-完整离线 PDF 依次包含本页、VSCode 指南和 CLion 指南。
 
 [返回 C++ 课程](./README.md)

@@ -1,37 +1,49 @@
-# 第2课：C++ 面向对象与资源管理
+# C++ 面向对象入门教程
 
-承接第一课的值、函数、引用和指针，学习类、构造、封装、组合、生命周期、继承、多态与资源管理。
-
-题目范围：O01–O40，共 40 题。使用 C++17。
-
-## 课程材料
-
-- [完整讲义 Markdown](Lecture.md)
-- [讲义 PDF，39 页](Lecture.pdf)
-- [可编辑 PPT，47 页](Slides.pptx)
-- [投影片内容 Markdown](Slides.md)
-
-讲义按学习顺序收录介绍性正文和全部题面的任务、输入输出、样例与初始代码。PPT 用于介绍概念，练习位置只标题号。
+用同一套宠物管理案例逐步演进，从面向过程过渡到类、对象与头文件拆分，再展开封装、继承、多态、抽象，以及析构函数与对象内存模型。
 
 前置课程：[第一课](../Lesson-1/README.md)。
 
-## 配套资源
+## 目录结构
 
-[环境配置](../ENV_SETUP.md) · [独立题库](../Exercises/README.md) · [完整参考程序](Examples/README.md)
+```text
+.
+├── README.md
+├── 01_basics/                          # 第一篇：类与对象入门
+│   ├── tutorial1.md                    # 教程正文
+│   ├── proc.cpp                        # 面向过程对照版
+│   ├── Pet.hpp                         # Pet 类声明（头文件）
+│   ├── Pet.cpp                         # Pet 类实现（源文件）
+│   ├── main.cpp                        # 面向对象入门版主程序
+│   └── exercise/
+│       └── answer_subject.cpp          # 练习参考实现（Subject 类）
+└── 02_four_pillars/                    # 第二篇：四大特性、析构函数与内存模型
+    ├── tutorial2.md                    # 教程正文
+    ├── pet.hpp                         # Pet 及 Cat/Dog/Rabbit 声明
+    ├── pet.cpp                         # Pet 及 Cat/Dog/Rabbit 实现
+    ├── main.cpp                        # 四大特性综合示例入口
+    └── exercise/
+        └── answer_course.cpp           # 练习 2 参考实现（多态 Course 体系）
+```
 
-## 学习顺序
+## 快速阅读
 
-| 小节 | 介绍内容 | 题号 |
-| --- | --- | --- |
-| 2.1 | 类、对象与封装 | O01、O02、O03、O04、O05 |
-| 2.2 | 构造与成员初始化 | O06、O07、O08、O09、O10 |
-| 2.3 | 对象的读取、修改与传递 | O11、O12、O13、O14、O15、O16、O17、O19、O40 |
-| 2.4 | 对象组合与协作 | O21、O22、O23、O24、O25 |
-| 2.5 | 生命周期、复制与资源管理 | O18、O20、O37、O39 |
-| 2.6 | 继承与基类部分 | O26、O27、O28、O29、O30 |
-| 2.7 | 虚函数、多态与对象切片 | O31、O32、O33 |
-| 2.8 | 动态对象、所有权与异常清理 | O36、O34、O35、O38 |
+1. [第一篇：C++ 面向对象入门（一）](01_basics/tutorial1.md)
+2. [第二篇：C++ 面向对象入门（二）](02_four_pillars/tutorial2.md)
 
-每个知识单元先读介绍，再完成相应题目。概念片段只展示当前需要解释的部分；独立运行某道题时，以该题完整初始代码为起点。
+## 编译与运行
 
-[全部题目索引](../Exercises.md) · [课前环境配置](../ENV_SETUP.md) · [返回 C++ 课程](../README.md)
+需要支持 C++17 及以上的编译器（如 GCC / MinGW `g++`）：
+
+```bash
+# 第一篇示例与练习
+g++ -std=c++17 -Wall -Wextra -o proc 01_basics/proc.cpp && ./proc
+g++ -std=c++17 -Wall -Wextra -o oop1 01_basics/main.cpp 01_basics/Pet.cpp && ./oop1
+g++ -std=c++17 -Wall -Wextra -o answer_subject 01_basics/exercise/answer_subject.cpp && ./answer_subject
+
+# 第二篇示例与练习
+g++ -std=c++17 -Wall -Wextra -o oop2 02_four_pillars/main.cpp 02_four_pillars/pet.cpp && ./oop2
+g++ -std=c++17 -Wall -Wextra -o answer_course 02_four_pillars/exercise/answer_course.cpp && ./answer_course
+```
+
+[独立题库](../Exercises/README.md) · [环境配置](../ENV_SETUP.md) · [返回 C++ 课程](../README.md)
