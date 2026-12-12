@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>导航游乐场 · AIMROBOTICS Navigation Playground</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ec7492'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle' fill='%23fff'%3E%F0%9F%8F%87%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <script>
+  (function () {
+    var imports = window.__VENDOR_READY__
+      ? {
+          "three": "./vendor/three/build/three.module.js",
+          "three/addons/": "./vendor/three/examples/jsm/",
+          "@pixiv/three-vrm": "./vendor/three-vrm/lib/three-vrm.module.js"
+        }
+      : window.__LOCAL_NODE_MODULES__
+      ? {
+          "three": "./node_modules/three/build/three.module.js",
+          "three/addons/": "./node_modules/three/examples/jsm/",
+          "@pixiv/three-vrm": "./node_modules/@pixiv/three-vrm/lib/three-vrm.module.js"
+        }
+      : {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+          "@pixiv/three-vrm": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.6.1/lib/three-vrm.module.js"
+        };
+    var s = document.createElement("script");
+    s.type = "importmap";
+    s.textContent = JSON.stringify({ imports: imports });
+    document.currentScript.after(s);
+  })();
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== 左侧：双屏对照舞台（左：现实世界 3D ｜ 右：机器人导航地图 RViz） ==================== -->
+    <main class="stage-pane" id="stagePane">
+      <div class="world-pane" id="worldPane">
+        <div id="webglContainer"></div>
+        <canvas id="hudOverlayCanvas"></canvas>
+
+        <!-- 左上角 ? 原理按钮 + 现实世界角标 -->
+        <button id="btnHelpToggle" class="btn-help-fab" title="展开 / 收起原理与玩法">?</button>
+        <div class="view-role-badge world">🌍 现实世界 · 3D 物理场景</div>
+
+        <!-- 顶部居中指引条 -->
+        <div id="topBanner" class="top-banner-pill">正在加载 3D 游乐场与真实音效素材...</div>
+
+        <!-- 右上角录制状态 + 双地图开关 + 重置视角 -->
+        <div class="stage-top-right">
+          <div id="recIndicator" class="rec-indicator"><span class="dot"></span> 正在录制视频...</div>
+          <button id="btnToggleNavMap" class="mini-pill-btn active" title="开启 / 关闭右侧机器人导航地图 (RViz 视角)">◫ 双地图: 开</button>
+          <button id="btnResetCam" class="mini-pill-btn" title="重置 3D 摄像机视角">🎥 重置视角</button>
+        </div>
+
+        <!-- 浮动「原理 & 怎么玩」纯白卡片（参考 umasort.top 经典可折叠卡片） -->
+        <section id="introCard" class="intro-card">
+          <div class="intro-card-head">
+            <h2 id="introTitle">代价地图</h2>
+            <span id="introEn" class="en">Costmap</span>
+          </div>
+          <div class="intro-sec-title">原理（一句话人话版）</div>
+          <ol id="introPrinciples" class="intro-list"></ol>
+          <div class="intro-sec-title">怎么玩</div>
+          <p id="introHowto" class="intro-desc"></p>
+          <div id="introRosTag" class="intro-ros-tag"></div>
+          <div class="intro-card-footer">
+            <button id="btnCardAutoDemo" class="pill-btn">🎬 自动演一遍</button>
+            <button id="btnCardStart" class="pill-btn primary">▶ 开始玩</button>
+          </div>
+        </section>
+
+        <!-- 底部居中悬浮纯白胶囊控制栏 -->
+        <div id="stageBottomBar" class="stage-bottom-bar"></div>
+      </div>
+
+      <!-- 右侧同步：深色 RViz2 风格机器人导航地图面板 -->
+      <section class="navmap-pane" id="navMapPane">
+        <div class="navmap-head">
+          <span class="navmap-title" id="navMapTitle">🗺️ 导航地图 · RViz 机器人视角</span>
+          <span class="navmap-pill info" id="navMapBadge">实时同步</span>
+        </div>
+        <div class="navmap-canvas-wrap">
+          <canvas id="navMapCanvas"></canvas>
+        </div>
+        <div class="navmap-legend" id="navMapLegend"></div>
+        <div class="navmap-diff-box">
+          <div class="navmap-diff-head">🔍 现实世界 vs 导航地图 · 关键差异</div>
+          <div class="navmap-diff-body" id="navMapDiff">左屏展示真实物理环境，右屏展示机器人传感器与算法真正“看到”的导航地图。</div>
+        </div>
+        <div class="navmap-hud-wrap" id="navMapHudWrap">
+          <canvas id="navMapHudCanvas"></canvas>
+        </div>
+        <div class="navmap-foot">左屏 = 真实物理世界（上帝视角） · 右屏 = 机器人大脑（RViz 视角）</div>
+      </section>
+    </main>
+
+    <!-- ==================== 右侧：游乐场模式与参数边栏 ==================== -->
+    <aside class="sidebar-pane">
+      <div class="sidebar-header">
+        <div class="sidebar-title">
+          <h1>导航游乐场</h1>
+          <div class="sub">AIMROBOTICS · 亲手玩懂机器人导航</div>
+        </div>
+        <button id="btnOpenSettings" class="btn-gear" title="设置、导入真实 3D 模型与音效">⚙</button>
+      </div>
+
+      <!-- 7 幕完整 ROS2 Nav2 导航链路切换网格 (EP.01 ~ EP.07) -->
+      <div class="mode-grid" id="modeGrid">
+        <button class="mode-card active" data-mode="tf">
+          <span class="cn"><span class="ep-tag">01</span> TF 坐标树</span>
+          <span class="en">map→odom→base→laser</span>
+        </button>
+        <button class="mode-card" data-mode="slam">
+          <span class="cn"><span class="ep-tag">02</span> SLAM & AMCL</span>
+          <span class="en">建图 / 粒子滤波定位</span>
+        </button>
+        <button class="mode-card" data-mode="costmap">
+          <span class="cn"><span class="ep-tag">03</span> 代价地图</span>
+          <span class="en">Layered Costmap 2D</span>
+        </button>
+        <button class="mode-card" data-mode="inflation">
+          <span class="cn"><span class="ep-tag">04</span> 膨胀层</span>
+          <span class="en">Inflation Layer</span>
+        </button>
+        <button class="mode-card" data-mode="global">
+          <span class="cn"><span class="ep-tag">05</span> 全局规划五代</span>
+          <span class="en">BFS→A*→Theta*→Hybrid</span>
+        </button>
+        <button class="mode-card" data-mode="local">
+          <span class="cn"><span class="ep-tag">06</span> 局部规划 DWA</span>
+          <span class="en">LiDAR + /cmd_vel</span>
+        </button>
+        <button class="mode-card span-full" data-mode="bt_recovery">
+          <span class="cn"><span class="ep-tag">07</span> 行为树与脱困恢复 · Nav2 完整闭环</span>
+          <span class="en">Behavior Tree · ClearCostmap → BackUp → Spin → Wait</span>
+        </button>
+      </div>
+
+      <div id="modeTagline" class="mode-tagline">给场地每个格子打 0~254 危险分，雷达实时标红移动的黄金船</div>
+
+      <!-- 实时数据胶囊 + 3 个可点亮小目标 -->
+      <div class="metrics-row" id="metricsRow"></div>
+      <div class="metrics-row" id="goalsRow"></div>
+
+      <!-- 本章角色分工卡 -->
+      <div class="white-card">
+        <div class="card-title">
+          <span>🐎 本章出场角色（可直接换 3D 模型）</span>
+          <span class="badge" id="chassisBadge">小马娘跑步</span>
+        </div>
+        <div class="cast-chips" id="castChips"></div>
+      </div>
+
+      <!-- 本章专属参数互动面板 -->
+      <div class="white-card">
+        <div class="card-title">
+          <span id="paramCardTitle">互动调参台</span>
+          <span class="badge">实时生效</span>
+        </div>
+        <div id="dynamicControls"></div>
+      </div>
+
+      <!-- ROS2 / Nav2 真实工程对照速查 -->
+      <div class="white-card">
+        <div class="card-title">
+          <span>🔧 ROS2 / Nav2 对应参数与直觉</span>
+          <span class="badge">工程落地</span>
+        </div>
+        <pre id="rosCodeBox" class="ros-code"></pre>
+      </div>
+
+      <!-- 真实网上 MP3 音效板（零合成器！按角色严格隔离 + 单槽独占防重叠） -->
+      <div class="white-card">
+        <div class="card-title">
+          <span>🔊 角色专属语音（防重叠）</span>
+          <span class="badge" id="audioCountBadge">加载中</span>
+        </div>
+        <div class="sfx-groups" id="sfxBoard">
+          <div class="sfx-group">
+            <div class="sfx-group-label mambo">💙 诗歌剧专属语音 (11)</div>
+            <div class="sfx-board">
+              <button class="sfx-chip role-mambo" data-sfx="mambo">🎵 曼波!</button>
+              <button class="sfx-chip role-mambo" data-sfx="mambo_eieimun">✊ 诶诶姆!</button>
+              <button class="sfx-chip role-mambo" data-sfx="mambo_go">🏃 出发喽</button>
+              <button class="sfx-chip role-mambo" data-sfx="mambo_happy">✨ 太好啦</button>
+              <button class="sfx-chip role-mambo" data-sfx="mambo_bonk">💥 呜噗!</button>
+              <button class="sfx-chip role-mambo" data-sfx="mambo_no_way">⛔ 怎么会</button>
+            </div>
+          </div>
+          <div class="sfx-group">
+            <div class="sfx-group-label teio">🩷 东海帝王专属语音 (10)</div>
+            <div class="sfx-board">
+              <button class="sfx-chip role-teio" data-sfx="teio_hachimi">🍯 哈基米</button>
+              <button class="sfx-chip role-teio" data-sfx="teio_start">🏁 起跑啦!</button>
+              <button class="sfx-chip role-teio" data-sfx="teio_go">⚡ 冲呀!</button>
+              <button class="sfx-chip role-teio" data-sfx="teio_proud">👑 无敌帝王</button>
+              <button class="sfx-chip role-teio" data-sfx="teio_arere">❓ 啊咧咧?</button>
+              <button class="sfx-chip role-teio" data-sfx="teio_bonk">😵 掉下去啦</button>
+            </div>
+          </div>
+          <div class="sfx-group">
+            <div class="sfx-group-label goldship">❤️ 黄金船专属语音 (12)</div>
+            <div class="sfx-board">
+              <button class="sfx-chip role-goldship" data-sfx="goldship_start">🔥 冲啦!</button>
+              <button class="sfx-chip role-goldship" data-sfx="goldship_excited">😈 有趣起来了</button>
+              <button class="sfx-chip role-goldship" data-sfx="goldship_dropkick">🚀 阿船飞踢</button>
+              <button class="sfx-chip role-goldship" data-sfx="goldship_happy">🎉 好耶!</button>
+              <button class="sfx-chip role-goldship" data-sfx="goldship_bonk">💢 咳噗!</button>
+              <button class="sfx-chip role-goldship" data-sfx="goldship_huh">🤨 啊?</button>
+            </div>
+          </div>
+          <div class="sfx-group">
+            <div class="sfx-group-label sfx">🔔 通用效果音 (不抢语音槽)</div>
+            <div class="sfx-board">
+              <button class="sfx-chip" data-sfx="radar_ping">📡 雷达锁定</button>
+              <button class="sfx-chip" data-sfx="mood_down">📉 干劲下降</button>
+              <button class="sfx-chip" data-sfx="bonk">💥 Bonk</button>
+              <button class="sfx-chip" data-sfx="error">🪟 报错</button>
+              <button class="sfx-chip" data-sfx="victory">🏆 胜利号角</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        AIMROBOTICS 导航组内部科普互动教具 · 右键拖旋转 3D 视角，滚轮缩放<br />
+        点右上角 ⚙ 可导入本地 .glb / .vrm 3D 角色模型与自定义音频素材
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== 设置 & 真实 3D 模型 / 音频导入弹窗 ==================== -->
+  <div id="settingsModal" class="modal-mask">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3>⚙ 游乐场设置 & 真实 3D 模型导入</h3>
+        <button id="btnCloseSettings" class="pill-btn">好了</button>
+      </div>
+
+      <div class="slider-item">
+        <div class="slider-head"><span>🔊 真实音效音量</span><strong id="volVal">85%</strong></div>
+        <input id="volSlider" type="range" min="0" max="120" value="85" />
+      </div>
+
+      <label class="check-line">
+        <span>🔊 开启声音（全部使用网上真实 MP3，零合成器）</span>
+        <input id="chkSoundOn" type="checkbox" checked />
+      </label>
+
+      <label class="check-line">
+        <span>🚗 给角色配上 3D 智能小车底盘（关闭则角色直接跑步）</span>
+        <input id="chkChassis" type="checkbox" />
+      </label>
+
+      <div class="intro-sec-title" style="margin-top:16px;">📦 导入东海帝王 / 诗歌剧 / 黄金船真实 3D 模型（支持 .glb / .gltf / .vrm / .fbx）</div>
+      <p style="font-size:12px; color:#7d686b; line-height:1.55;">
+        把你从 <b>模之屋 (Blender 导出 .glb)</b>、<b>VRoid Hub (.vrm)</b> 或 <b>Sketchfab (.glb)</b> 下载的 3D 模型选进来立刻替换场上角色；
+        也可以直接放入 <code>e:\teaching\assets\models\</code> 命名为 <code>mambo.glb</code>、<code>teio.glb</code>、<code>goldship.glb</code>（或 <code>.vrm</code>），下次启动自动加载！
+      </p>
+
+      <div class="model-upload-grid">
+        <div class="model-slot">
+          <strong>诗歌剧 (Mambo)</strong>
+          <span class="status" id="modelStatus-mambo">当前：默认 Q 版 3D 体</span>
+          <label>选择 3D 模型<input type="file" accept=".glb,.gltf,.vrm,.fbx" data-role-model="mambo" /></label>
+        </div>
+        <div class="model-slot">
+          <strong>东海帝王 (Teio)</strong>
+          <span class="status" id="modelStatus-teio">当前：默认 Q 版 3D 体</span>
+          <label>选择 3D 模型<input type="file" accept=".glb,.gltf,.vrm,.fbx" data-role-model="teio" /></label>
+        </div>
+        <div class="model-slot">
+          <strong>黄金船 (Gold Ship)</strong>
+          <span class="status" id="modelStatus-goldship">当前：默认 Q 版 3D 体</span>
+          <label>选择 3D 模型<input type="file" accept=".glb,.gltf,.vrm,.fbx" data-role-model="goldship" /></label>
+        </div>
+      </div>
+
+      <div class="intro-sec-title" style="margin-top:12px;">🎵 替换单个音效槽（可选：放入你的 RVC / GPT-SoVITS 声库音频）</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:6px;">
+        <select id="customAudioKey" style="padding:7px 10px; border-radius:10px; border:1.5px solid #eedcd8; font-weight:700;">
+          <optgroup label="💙 诗歌剧专属语音">
+            <option value="mambo">mambo (诗歌剧起跑-曼波)</option>
+            <option value="mambo_eieimun">mambo_eieimun (诗歌剧起跑-诶诶姆)</option>
+            <option value="mambo_happy">mambo_happy (诗歌剧胜利欢呼)</option>
+            <option value="mambo_bonk">mambo_bonk (诗歌剧撞墙)</option>
+            <option value="mambo_no_way">mambo_no_way (诗歌剧窄门焊死)</option>
+          </optgroup>
+          <optgroup label="🩷 东海帝王专属语音">
+            <option value="teio_start">teio_start (帝王起跑)</option>
+            <option value="teio_hachimi">teio_hachimi (帝王哈基米)</option>
+            <option value="teio_proud">teio_proud (帝王无敌冲线)</option>
+            <option value="teio_bonk">teio_bonk (帝王翻车)</option>
+          </optgroup>
+          <optgroup label="❤️ 黄金船专属语音">
+            <option value="goldship_start">goldship_start (阿船起跑)</option>
+            <option value="goldship_dropkick">goldship_dropkick (阿船飞踢撞车)</option>
+            <option value="goldship_happy">goldship_happy (阿船胜利)</option>
+            <option value="goldship_bonk">goldship_bonk (阿船踩泥)</option>
+            <option value="goldship_huh">goldship_huh (阿船空降)</option>
+          </optgroup>
+          <optgroup label="🔔 通用无语音效果音">
+            <option value="radar_ping">radar_ping (数字雷达锁定)</option>
+            <option value="mood_down">mood_down (干劲下降)</option>
+            <option value="bonk">bonk (撞墙敲头)</option>
+            <option value="error">error (窄门焊死报错)</option>
+            <option value="victory">victory (胜利号角)</option>
+          </optgroup>
+        </select>
+        <label class="pill-btn" style="cursor:pointer;">
+          上传 MP3 / WAV 替换
+          <input id="customAudioFile" type="file" accept=".mp3,.wav,.ogg" style="display:none;" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastBar" class="toast-bar"></div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
