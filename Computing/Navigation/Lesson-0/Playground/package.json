@@ -1,0 +1,27 @@
+{
+  "name": "aimrobotics-navigation-playground",
+  "version": "1.0.0",
+  "description": "UNNC AIM Robotics 3D + RViz2 dual-screen interactive ROS 2 Navigation2 playground",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "serve": "node server.js --no-open"
+  },
+  "keywords": [
+    "ros2",
+    "navigation2",
+    "slam",
+    "amcl",
+    "path-planning",
+    "dwa",
+    "behavior-tree",
+    "threejs",
+    "robomaster"
+  ],
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "@pixiv/three-vrm": "^3.6.1",
+    "three": "^0.187.0"
+  }
+}
