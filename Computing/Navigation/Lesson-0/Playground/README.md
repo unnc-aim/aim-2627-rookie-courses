@@ -1,33 +1,30 @@
 # AIMROBOTICS 3D 导航游乐场（第0课配套）
 
-本目录完整内置了第0课配套的 **3D 物理世界 + RViz2 机器人大脑视角** 双屏交互导航游乐场（覆盖 EP.01 TF2 坐标树至 EP.07 行为树脱困恢复全栈 7 幕）。
+本目录完整内置了第0课配套的 **3D 物理世界 + RViz2 机器人大脑视角** 双屏交互导航游乐场（已内置 Three.js / VRM 运行库、全部 3D 骨骼模型与 40 条音效，**拷到任意电脑免 `npm install`、免外网 100% 离线即开即玩**）。
 
-## 快速启动（任选其一，免安装依赖即可运行）
+## 快速启动（任选其一，100% 离线免安装）
 
-### 方式一：Python 零依赖启动（Ubuntu / macOS / Windows 通用）
+### 方式一：Windows 一键双击（自动适配 Node.js 或 Python）
+
+直接双击本目录里的 `双击启动3D游乐场.bat`（无需 Node.js，只要电脑装了 Node.js 或 Python 任一环境即可自动启动并弹出浏览器）。
+
+### 方式二：Python 命令行启动（Ubuntu / macOS / Windows 通用）
 
 ```bash
 cd Computing/Navigation/Lesson-0/Playground
 python3 -m http.server 8765
 ```
 
-浏览器打开 `http://127.0.0.1:8765/` 即可直接运行（联网状态下自动从 jsDelivr 加载 Three.js 依赖）。
+浏览器打开 `http://127.0.0.1:8765/` 即可离线运行。
 
-### 方式二：Node.js 一键启动（支持本地离线模式）
+### 方式三：Node.js 命令行启动
 
 ```bash
 cd Computing/Navigation/Lesson-0/Playground
 node server.js
 ```
 
-Windows 也可直接双击 `双击启动3D游乐场.bat`。若需在**无外网教室完全离线运行**，只需提前执行一次：
-
-```bash
-npm install
-npm start
-```
-
-安装完成后，`server.js` 会自动检测本地 `node_modules` 并切换为 100% 离线加载。
+*(提示：由于浏览器安全策略禁止 `file://` 协议加载 ES Module 与 3D 模型，请勿直接双击 `index.html`，务必使用上述本地 HTTP 服务启动。)*
 
 ## 常用交互提示
 
