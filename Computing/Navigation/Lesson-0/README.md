@@ -15,7 +15,7 @@
 
 ## 配套交互实验平台
 
-- **3D 导航游乐场（已完整内置于本课目录）**：见 [`Playground/`](Playground/README.md)（共约 9.4 MB，免 `npm install` 直接 `python3 -m http.server 8765` 或 `node server.js` 即可在浏览器运行；执行 `npm install` 后亦可 100% 离线运行）
+- **3D 导航游乐场（已完整内置于本课目录）**：见 [`Playground/`](Playground/README.md)（已内置离线 Three.js 运行库、全部 3D 模型与 40 条音效，免 `npm install` 免外网，双击 `双击启动3D游乐场.bat` 或运行 `python3 server.py` / `node server.js` 即可运行）
 
 ## 课前 ROS 2 Jazzy 环境准备（选配，供后续实机/仿真使用）
 
