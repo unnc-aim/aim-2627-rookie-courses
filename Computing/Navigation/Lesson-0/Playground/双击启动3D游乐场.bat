@@ -1,36 +1,33 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-echo 正在启动 AIMROBOTICS 3D 导航游乐场（全离线免安装版）...
+echo Starting AIMROBOTICS 3D Navigation Playground...
 
-where node >nul 2>nul
-if %errorlevel%==0 (
-  echo [检测到 Node.js] 启动本地服务...
+node -v >nul 2>&1
+if not errorlevel 1 (
+  echo [Node.js detected] Launching server.js...
   node server.js
-  goto :end
+  goto :done
 )
 
-where python >nul 2>nul
-if %errorlevel%==0 (
-  echo [检测到 Python] 启动本地 HTTP 服务 http://127.0.0.1:8765/ ...
-  start "" "http://127.0.0.1:8765/"
-  python -m http.server 8765 --bind 127.0.0.1
-  goto :end
+python --version >nul 2>&1
+if not errorlevel 1 (
+  echo [Python detected] Launching server.py...
+  python server.py
+  goto :done
 )
 
-where py >nul 2>nul
-if %errorlevel%==0 (
-  echo [检测到 Python Launcher] 启动本地 HTTP 服务 http://127.0.0.1:8765/ ...
-  start "" "http://127.0.0.1:8765/"
-  py -m http.server 8765 --bind 127.0.0.1
-  goto :end
+py -3 --version >nul 2>&1
+if not errorlevel 1 (
+  echo [Python Launcher detected] Launching server.py...
+  py -3 server.py
+  goto :done
 )
 
 echo.
-echo [未检测到 Node.js 或 Python]
-echo 浏览器安全策略要求通过本地 HTTP 服务打开 3D 网页（不能直接双击 index.html）。
-echo 请安装任意一款：Node.js (https://nodejs.org) 或 Python 3 (https://python.org)，
-echo 或使用 VS Code 的 Live Server 插件打开本目录中的 index.html。
+echo [ERROR] Neither Node.js nor Python 3 was found on this PC.
+echo Please install Node.js (https://nodejs.org) or Python 3 (https://python.org),
+echo or open index.html using VS Code Live Server.
 
-:end
+:done
 pause
