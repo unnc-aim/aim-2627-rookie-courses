@@ -1,0 +1,3 @@
+[submodule "Computing/Control/cw_robot_ws/src/EcatV2_Master"]
+	path = Computing/Control/cw_robot_ws/src/EcatV2_Master
+	url = https://github.com/AIMEtherCAT/EcatV2_Master.git
