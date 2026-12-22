@@ -7,6 +7,7 @@
 ## 课程讲义
 
 - [第0课：Navigation2 全景导论——机器人自主导航闭环](./Lesson-0/README.md)（衔接 `04-ROS2`，配套完整讲义与 3D + RViz2 双屏交互游乐场）
+- [第2课：ROS 2 与 C++ 机制——从行为树到机器人决策](./Lesson-2/README.md)（以 PolarBear 哨兵为例，配套 Slidev 课件与 BT Lens 行为树单步演示）
 
 ## 学习路径
 
