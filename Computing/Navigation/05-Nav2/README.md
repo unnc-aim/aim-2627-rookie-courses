@@ -1,4 +1,4 @@
-# 第0课：Navigation2 全景导论——机器人自主导航闭环
+# Navigation2 全景导论——机器人自主导航闭环
 
 面向已经完成 [Python](../../01-Python/README.md)、[Linux](../../02-Linux/README.md)、[C++](../../03-Cpp/README.md) 与 [ROS 2 Jazzy 入门](../../04-ROS2/README.md) 的导航组新成员。建议课时：120 分钟（含互动实验与 5 分钟中场休息）。
 
@@ -39,4 +39,4 @@ sudo apt install ros-jazzy-navigation2 ros-jazzy-nav2-bringup ros-jazzy-slam-too
 | 0.7 | EP.07 | 行为树（Behavior Tree）调度与容错脱困恢复 | E2 自主决策（行为树 / 状态机） | 10 min |
 | 0.8 | 工程实战 | 实车排坑 Top 6、`nav2_params.yaml` 导读与作业 | E3 性能优化、专业考核项目准备 | 14 min |
 
-[3D 导航游乐场](Playground/README.md) · [返回导航组学习路线](../README.md) · [返回 Computing 方向](../../README.md)
+[3D 导航游乐场](Playground/README.md) · [下一门课：行为树决策](../07-BehaviorTree/README.md) · [返回导航组学习路线](../README.md) · [返回 Computing 方向](../../README.md)

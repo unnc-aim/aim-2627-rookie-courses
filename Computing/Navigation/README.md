@@ -4,14 +4,11 @@
 
 **Computing 计算方向**中**导航组**成员学习路线（2627 学年起从算法组独立成组）
 
-## 课程讲义
-
-- [第0课：Navigation2 全景导论——机器人自主导航闭环](./Lesson-0/README.md)（衔接 `04-ROS2`，配套完整讲义与 3D + RViz2 双屏交互游乐场）
-- [第2课：ROS 2 与 C++ 机制——从行为树到机器人决策](./Lesson-2/README.md)（以 PolarBear 哨兵为例，配套 Slidev 课件与 BT Lens 行为树单步演示）
-
 ## 学习资料
 
+- Nav2 全景导论：[点击查看](./05-Nav2/README.md)（衔接 `04-ROS2`，配套完整讲义与 3D + RViz2 双屏交互游乐场）
 - SLAM 原理与工程入门（PPT 课件）：[点击查看](./06-SLAM/SLAM入门培训.pptx)
+- 行为树决策：[点击查看](./07-BehaviorTree/README.md)（以 PolarBear 哨兵为例，配套 Slidev 课件与 BT Lens 行为树单步演示）
 
 ## 学习路径
 
@@ -93,7 +90,7 @@ graph TD
     E1 --> E13[战术路径规划]
 
     E2 --> E21[任务规划]
-    E2 --> E22[行为树]
+    E2 --> E22[行为树<br/>→ 07-BehaviorTree/]
     E2 --> E23[状态机设计]
 
     F --> F1[深度学习导航]
