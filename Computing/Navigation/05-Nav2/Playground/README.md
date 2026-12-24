@@ -1,6 +1,6 @@
-# AIMROBOTICS 3D 导航游乐场（第0课配套）
+# AIMROBOTICS 3D 导航游乐场（Nav2 全景导论配套）
 
-本目录完整内置了第0课配套的 **3D 物理世界 + RViz2 机器人大脑视角** 双屏交互导航游乐场（已内置 Three.js / VRM 运行库、全部 3D 骨骼模型与 40 条音效，**拷到任意电脑免 `npm install`、免外网 100% 离线即开即玩**）。
+本目录完整内置了本课配套的 **3D 物理世界 + RViz2 机器人大脑视角** 双屏交互导航游乐场（已内置 Three.js / VRM 运行库、全部 3D 骨骼模型与 40 条音效，**拷到任意电脑免 `npm install`、免外网 100% 离线即开即玩**）。
 
 ## 快速启动（任选其一，100% 离线免安装）
 
@@ -11,7 +11,7 @@
 ### 方式二：Python 命令行启动（Ubuntu / macOS / Windows 通用）
 
 ```bash
-cd Computing/Navigation/Lesson-0/Playground
+cd Computing/Navigation/05-Nav2/Playground
 python3 -m http.server 8765
 ```
 
@@ -20,7 +20,7 @@ python3 -m http.server 8765
 ### 方式三：Node.js 命令行启动
 
 ```bash
-cd Computing/Navigation/Lesson-0/Playground
+cd Computing/Navigation/05-Nav2/Playground
 node server.js
 ```
 
@@ -33,4 +33,4 @@ node server.js
 - **底盘外观与音效**：右上角 `⚙` 可切换「战车底盘模式 / 角色跑步模式」与音量控制。
 - **导出课件视频**：每章底部 `🎬 录成视频` 可自动演完剧情并导出 `1280×720` `.webm` 音画同步视频。
 
-[返回第0课首页](../README.md) · [返回导航组学习路线](../../README.md)
+[返回课程首页](../README.md) · [返回导航组学习路线](../../README.md)
