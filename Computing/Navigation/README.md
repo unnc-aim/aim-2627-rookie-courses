@@ -9,6 +9,10 @@
 - [第0课：Navigation2 全景导论——机器人自主导航闭环](./Lesson-0/README.md)（衔接 `04-ROS2`，配套完整讲义与 3D + RViz2 双屏交互游乐场）
 - [第2课：ROS 2 与 C++ 机制——从行为树到机器人决策](./Lesson-2/README.md)（以 PolarBear 哨兵为例，配套 Slidev 课件与 BT Lens 行为树单步演示）
 
+## 学习资料
+
+- SLAM 原理与工程入门（PPT 课件）：[点击查看](./06-SLAM/SLAM入门培训.pptx)
+
 ## 学习路径
 
 ```mermaid
@@ -39,7 +43,7 @@ graph TD
     C3 --> C32[搜索算法]
     C3 --> C33[最短路径算法]
 
-    D --> D1[定位与建图SLAM]
+    D --> D1[定位与建图SLAM<br/>→ 06-SLAM/]
     D --> D2[路径规划]
     D --> D3[运动控制]
 
