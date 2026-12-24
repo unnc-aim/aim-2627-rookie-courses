@@ -1,0 +1,31 @@
+slaves:
+  - sn2228293:
+      sdo_len: !uint16_t 30
+      task_count: !uint8_t 2
+      latency_pub_topic: !std::string '/ecat/sn2228293/latency'
+
+      tasks:
+        - app_1:
+            sdowrite_task_type: !uint8_t 15
+            conf_connection_lost_read_action: !uint8_t 0x01
+            sdowrite_connection_lost_write_action: !uint8_t 0x01
+            pub_topic: !std::string 'chassis_motor_read'
+            pdoread_offset: !uint16_t 0
+            sub_topic: !std::string 'chassis_motor_write'
+            pdowrite_offset: !uint16_t 0
+            sdowrite_control_period: !uint16_t 1
+            sdowrite_can_baudrate: !uint8_t 2
+            sdowrite_can_packet_id: !uint32_t 0x32
+            sdowrite_motor1_can_id: !uint32_t 0x97
+            sdowrite_motor2_can_id: !uint32_t 0x98
+            sdowrite_motor3_can_id: !uint32_t 0
+            sdowrite_motor4_can_id: !uint32_t 0
+            sdowrite_can_inst: !uint8_t 1
+            sdowrite_motor1_control_type: !uint8_t 3
+            sdowrite_motor2_control_type: !uint8_t 3
+        - app_2:
+            sdowrite_task_type: !uint8_t 11
+            conf_connection_lost_read_action: !uint8_t 0x01
+            pub_topic: !std::string '/sbus_rc'
+            pdoread_offset: !uint16_t 18
+
